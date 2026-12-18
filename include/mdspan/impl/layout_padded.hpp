@@ -1053,6 +1053,8 @@ class layout_right_padded<PaddingValue>::mapping {
     if (r == extents_type::rank() - 1) return index_type(1);
 
     index_type value = padded_stride.value(0);
+    // Forward loop: with a backward loop, Clang fails to hoist the stride
+    // out of the caller's loop, which prevents vectorization of rank-2 kernels
     for (rank_type k = r + 1; k < extents_type::rank() - 1; ++k)
       value *= exts.extent(k);
 
